@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = await realpath(fileURLToPath(new URL('.', import.meta.url)));
 const output = path.resolve(root, 'dist');
-const pages = ['index.html', 'styles.css', 'hiring.js'];
+const pages = ['index.html', 'styles.css'];
 const contents = await Promise.all(pages.map(file => readFile(path.join(root, file), 'utf8')));
 const assets = new Set(contents.flatMap(text => [...text.matchAll(/(?<![\/A-Za-z0-9])assets\/[A-Za-z0-9_.-]+/g)].map(match => match[0])));
 const files = [...pages, ...assets];

@@ -1,22 +1,16 @@
 # Cardinal Volta Website
 
-Static homepage with local images and fonts, a recruiting dialog, email application links, and the official Calendly embed.
+Static homepage with local images and fonts and the official Calendly embed.
 
 ## Files
 
-- `index.html`: homepage and recruiting dialog.
+- `index.html`: homepage.
 - `styles.css`: desktop and responsive styles.
-- `hiring.js`: full job description and dialog interactions.
 - `assets/`: only referenced images, icons and font.
-- `tests/hiring.test.mjs`: email link and dialog regression tests.
 - `build.mjs`: copies only website files and referenced assets into `dist/`.
 - `wrangler.jsonc`: Cloudflare Workers Static Assets deployment configuration.
 
-## Applications
-
-Candidates email their resume directly to `nan.ge@cardinalvolta.com`. Links prefill the position in the subject and open the candidate's email client. Candidates attach the resume and send the email themselves. Clicking does not submit an application or send a message automatically.
-
-The general contact email remains `info@cardinalvolta.com`. No application backend, Turnstile, form provider, storage or email service credentials are required.
+The general contact email is `info@cardinalvolta.com`. No backend, form provider, storage or email service credentials are required.
 
 ## Preview and Deploy
 
@@ -30,7 +24,7 @@ Deploy from this directory:
 npx wrangler deploy
 ```
 
-Wrangler automatically runs `node build.mjs` before deploying. Only `dist/` is uploaded; README, tests, Git files and credentials are excluded. Do not commit `dist/`.
+Wrangler automatically runs `node build.mjs` before deploying. Only `dist/` is uploaded; README, Git files and credentials are excluded. Do not commit `dist/`.
 
 For Cloudflare Workers Git builds:
 
@@ -41,12 +35,6 @@ For Cloudflare Workers Git builds:
 - Production branch: `main`.
 
 To generate the deployment files separately, run `node build.mjs`. No Jekyll, framework installation, Worker script or Pages configuration is required.
-
-## Test
-
-```powershell
-node --test tests/hiring.test.mjs
-```
 
 ## Assets and Scope
 
